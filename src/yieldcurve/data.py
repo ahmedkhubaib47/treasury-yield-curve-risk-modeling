@@ -38,28 +38,47 @@ FRED_URL = (
 )
 
 
-def download_fred(timeout: int = 180) -> pd.DataFrame:
+def download_fred(timeout: int = 60) -> pd.DataFrame:
     """Download daily Treasury yields from FRED.
 
+    Series are fetched one at a time and merged on date; this is more
+    robust than a single multi-series request, which FRED serves slowly.
     Returns a DataFrame indexed by date with one column per tenor
     (column labels are tenors in years), yields in percent.
     """
-    response = requests.get(
-        FRED_URL,
-        headers={"User-Agent": "Mozilla/5.0 (research script)"},
-        timeout=timeout,
-    )
-    response.raise_for_status()
-    raw = response.text
-    frame = pd.read_csv(io.StringIO(raw), parse_dates=["observation_date"])
-    frame = frame.rename(columns={"observation_date": "date"})
-    frame = frame.set_index("date").sort_index()
-    frame = frame.rename(columns=FRED_SERIES)
-    frame = frame.apply(pd.to_numeric, errors="coerce")
-    frame = frame.dropna(how="all")
-    if frame.empty or frame.shape[1] != len(FRED_SERIES):
+    frames = []
+    for series_id, tenor in FRED_SERIES.items():
+        url = (
+            "https://fred.stlouisfed.org/graph/fredgraph.csv"
+            f"?id={series_id}&cosd=2010-01-01"
+        )
+        last_error = None
+        for attempt in range(3):
+            try:
+                response = requests.get(
+                    url,
+                    headers={"User-Agent": "Mozilla/5.0 (research script)"},
+                    timeout=timeout,
+                )
+                response.raise_for_status()
+                break
+            except requests.RequestException as exc:
+                last_error = exc
+                if attempt == 2:
+                    raise
+        frame = pd.read_csv(
+            io.StringIO(response.text), parse_dates=["observation_date"]
+        )
+        frame = frame.rename(
+            columns={"observation_date": "date", series_id: tenor}
+        ).set_index("date")
+        frames.append(frame)
+    merged = pd.concat(frames, axis=1).sort_index()
+    merged = merged.apply(pd.to_numeric, errors="coerce")
+    merged = merged.dropna(how="all")
+    if merged.empty or merged.shape[1] != len(FRED_SERIES):
         raise ValueError("unexpected FRED response shape")
-    return frame
+    return merged
 
 
 def synthetic_yields(
