@@ -1,0 +1,476 @@
+{
+  "data_provenance": {
+    "source": "SYNTHETIC fallback (FRED download failed)",
+    "error": "The read operation timed out",
+    "seed": 42
+  },
+  "sample": {
+    "monthly_observations": 192,
+    "start": "2010-01-31",
+    "end": "2025-12-31",
+    "tenors_years": [
+      0.25,
+      2.0,
+      5.0,
+      10.0,
+      30.0
+    ],
+    "latest_curve_yields_pct": {
+      "0.25": 1.7518751506644676,
+      "2.0": 1.6244159882877591,
+      "5.0": 1.6023708699909922,
+      "10.0": 2.2982331722347893,
+      "30.0": 2.8310005563803124
+    }
+  },
+  "factor_summary": {
+    "monthly_volatility_bp": {
+      "level": 15.94062844655372,
+      "slope": 14.548948565430523,
+      "curvature": 13.204815173290514
+    },
+    "correlation": {
+      "level": {
+        "level": 1.0,
+        "slope": 0.0326,
+        "curvature": -0.0046
+      },
+      "slope": {
+        "level": 0.0326,
+        "slope": 1.0,
+        "curvature": 0.6306
+      },
+      "curvature": {
+        "level": -0.0046,
+        "slope": 0.6306,
+        "curvature": 1.0
+      }
+    },
+    "mean_change_bp": {
+      "level": -0.35086604077406736,
+      "slope": -0.21718918355477573,
+      "curvature": -0.20843661635830865
+    },
+    "observations": 191
+  },
+  "regression": {
+    "by_tenor": {
+      "0.25": {
+        "intercept_bp": 0.0008934397438316727,
+        "loadings": {
+          "level": 0.9988652832360554,
+          "slope": -0.5842653287745457,
+          "curvature": -0.07451819889388313
+        },
+        "loading_t_stats": {
+          "level": 320.73925227146924,
+          "slope": -132.89034622595307,
+          "curvature": -15.391224344617218
+        },
+        "r_squared": 0.99860250853221,
+        "residual_std_bp": 0.6835601180037093
+      },
+      "2.0": {
+        "intercept_bp": 0.007470745694621486,
+        "loadings": {
+          "level": 1.0058008954821214,
+          "slope": -0.3331373315654409,
+          "curvature": 0.2427487573683388
+        },
+        "loading_t_stats": {
+          "level": 122.21589559880249,
+          "slope": -28.67326202935245,
+          "curvature": 18.973100963717247
+        },
+        "r_squared": 0.9880570188574803,
+        "residual_std_bp": 1.8063680073493324
+      },
+      "5.0": {
+        "intercept_bp": 0.0008934397438316588,
+        "loadings": {
+          "level": 0.9988652832360554,
+          "slope": -0.08426532877454623,
+          "curvature": 0.4254818011061175
+        },
+        "loading_t_stats": {
+          "level": 320.73925227146947,
+          "slope": -19.166033245854788,
+          "curvature": 87.88035610873591
+        },
+        "r_squared": 0.998335420287967,
+        "residual_std_bp": 0.6835601180037089
+      },
+      "10.0": {
+        "intercept_bp": 0.0008934397438310204,
+        "loadings": {
+          "level": 0.9988652832360554,
+          "slope": 0.4157346712254528,
+          "curvature": -0.07451819889388206
+        },
+        "loading_t_stats": {
+          "level": 320.73925227146924,
+          "slope": 94.5582797342434,
+          "curvature": -15.391224344616994
+        },
+        "r_squared": 0.998416746034718,
+        "residual_std_bp": 0.6835601180037094
+      },
+      "30.0": {
+        "intercept_bp": -0.010151064926116254,
+        "loadings": {
+          "level": 0.9976032548097132,
+          "slope": 0.5859333178890792,
+          "curvature": -0.5191941606866896
+        },
+        "loading_t_stats": {
+          "level": 78.56000650350016,
+          "slope": 32.6836063721588,
+          "curvature": -26.29899050905591
+        },
+        "r_squared": 0.9758295463697196,
+        "residual_std_bp": 2.78726496704372
+      }
+    },
+    "observations": 191,
+    "tenors": [
+      0.25,
+      2.0,
+      5.0,
+      10.0,
+      30.0
+    ]
+  },
+  "portfolio": {
+    "face_by_tenor": {
+      "0.25": 2000000,
+      "2.0": 3000000,
+      "5.0": 4000000,
+      "10.0": 4000000,
+      "30.0": 2000000
+    },
+    "value": 12643125.00570054,
+    "dv01_by_tenor": {
+      "0.25": 48.92625534310225,
+      "2.0": 571.6853484053177,
+      "5.0": 1818.05468534102,
+      "10.0": 3115.376424816474,
+      "30.0": 2525.2555958363864
+    },
+    "factor_dv01": {
+      "level": 8070.908638066898,
+      "slope": 2402.566761584064,
+      "curvature": -634.5710061208246
+    },
+    "scenarios": [
+      {
+        "scenario": "Parallel +100bp (level)",
+        "factor_shock_bp": {
+          "level": 100.0
+        },
+        "implied_tenor_shifts_bp": {
+          "0.25": 99.88652832360555,
+          "2.0": 100.58008954821214,
+          "5.0": 99.88652832360555,
+          "10.0": 99.88652832360555,
+          "30.0": 99.76032548097132
+        },
+        "linear_pnl": -807090.8638066897,
+        "exact_pnl": -750648.2652038746
+      },
+      {
+        "scenario": "Parallel -100bp (level)",
+        "factor_shock_bp": {
+          "level": -100.0
+        },
+        "implied_tenor_shifts_bp": {
+          "0.25": -99.88652832360555,
+          "2.0": -100.58008954821214,
+          "5.0": -99.88652832360555,
+          "10.0": -99.88652832360555,
+          "30.0": -99.76032548097132
+        },
+        "linear_pnl": 807090.8638066897,
+        "exact_pnl": 872990.3976712581
+      },
+      {
+        "scenario": "Steepener (slope +100bp)",
+        "factor_shock_bp": {
+          "slope": 100.0
+        },
+        "implied_tenor_shifts_bp": {
+          "0.25": -58.42653287745458,
+          "2.0": -33.31373315654409,
+          "5.0": -8.426532877454623,
+          "10.0": 41.57346712254528,
+          "30.0": 58.59333178890792
+        },
+        "linear_pnl": -240256.6761584064,
+        "exact_pnl": -224955.9558893498
+      },
+      {
+        "scenario": "Flattener (slope -100bp)",
+        "factor_shock_bp": {
+          "slope": -100.0
+        },
+        "implied_tenor_shifts_bp": {
+          "0.25": 58.42653287745458,
+          "2.0": 33.31373315654409,
+          "5.0": 8.426532877454623,
+          "10.0": -41.57346712254528,
+          "30.0": -58.59333178890792
+        },
+        "linear_pnl": 240256.6761584064,
+        "exact_pnl": 257241.88915235177
+      },
+      {
+        "scenario": "Curvature +50bp (belly cheapens)",
+        "factor_shock_bp": {
+          "curvature": 50.0
+        },
+        "implied_tenor_shifts_bp": {
+          "0.25": -3.7259099446941564,
+          "2.0": 12.13743786841694,
+          "5.0": 21.274090055305876,
+          "10.0": -3.725909944694103,
+          "30.0": -25.95970803433448
+        },
+        "linear_pnl": 31728.550306041227,
+        "exact_pnl": 34641.74989097938
+      },
+      {
+        "scenario": "Bear steepener (level +50, slope +50)",
+        "factor_shock_bp": {
+          "level": 50.0,
+          "slope": 50.0
+        },
+        "implied_tenor_shifts_bp": {
+          "0.25": 20.72999772307548,
+          "2.0": 33.63317819583403,
+          "5.0": 45.729997723075456,
+          "10.0": 70.72999772307541,
+          "30.0": 79.17682863493962
+        },
+        "linear_pnl": -523673.7699825481,
+        "exact_pnl": -492293.19083910435
+      }
+    ]
+  },
+  "leveraged_case_stylised": {
+    "description": "Stylised illustration only; parameters assumed, not historical Orange County portfolio data.",
+    "equity": 100.0,
+    "leverage_assets_to_equity": 3.0,
+    "asset_modified_duration": 12.0,
+    "wipeout_parallel_rise_bp": 277.77777777777777,
+    "scenarios": [
+      {
+        "parallel_rise_bp": 0.0,
+        "asset_loss": 0.0,
+        "remaining_equity": 100.0,
+        "equity_change_pct": -0.0
+      },
+      {
+        "parallel_rise_bp": 25.0,
+        "asset_loss": 9.0,
+        "remaining_equity": 91.0,
+        "equity_change_pct": -9.0
+      },
+      {
+        "parallel_rise_bp": 50.0,
+        "asset_loss": 18.0,
+        "remaining_equity": 82.0,
+        "equity_change_pct": -18.0
+      },
+      {
+        "parallel_rise_bp": 75.0,
+        "asset_loss": 27.0,
+        "remaining_equity": 73.0,
+        "equity_change_pct": -27.0
+      },
+      {
+        "parallel_rise_bp": 100.0,
+        "asset_loss": 36.0,
+        "remaining_equity": 64.0,
+        "equity_change_pct": -36.0
+      },
+      {
+        "parallel_rise_bp": 125.0,
+        "asset_loss": 45.0,
+        "remaining_equity": 55.0,
+        "equity_change_pct": -45.0
+      },
+      {
+        "parallel_rise_bp": 150.0,
+        "asset_loss": 54.0,
+        "remaining_equity": 46.0,
+        "equity_change_pct": -54.0
+      },
+      {
+        "parallel_rise_bp": 175.0,
+        "asset_loss": 63.0,
+        "remaining_equity": 37.0,
+        "equity_change_pct": -63.0
+      },
+      {
+        "parallel_rise_bp": 200.0,
+        "asset_loss": 72.0,
+        "remaining_equity": 28.0,
+        "equity_change_pct": -72.0
+      },
+      {
+        "parallel_rise_bp": 225.0,
+        "asset_loss": 81.0,
+        "remaining_equity": 19.0,
+        "equity_change_pct": -81.0
+      },
+      {
+        "parallel_rise_bp": 250.0,
+        "asset_loss": 90.0,
+        "remaining_equity": 10.0,
+        "equity_change_pct": -90.0
+      },
+      {
+        "parallel_rise_bp": 275.0,
+        "asset_loss": 99.0,
+        "remaining_equity": 1.0,
+        "equity_change_pct": -99.0
+      },
+      {
+        "parallel_rise_bp": 300.0,
+        "asset_loss": 108.0,
+        "remaining_equity": -8.0,
+        "equity_change_pct": -108.0
+      },
+      {
+        "parallel_rise_bp": 325.0,
+        "asset_loss": 117.0,
+        "remaining_equity": -17.0,
+        "equity_change_pct": -117.0
+      },
+      {
+        "parallel_rise_bp": 350.0,
+        "asset_loss": 126.0,
+        "remaining_equity": -26.0,
+        "equity_change_pct": -126.0
+      }
+    ]
+  },
+  "monthly_var": {
+    "portfolio_value": 12643125.00570054,
+    "historical_pnl_std": 133335.1597366609,
+    "worst_month_pnl": -293345.8862171199,
+    "worst_month": "2019-01-31",
+    "best_month_pnl": 345591.2853898319,
+    "historical_95pct": {
+      "confidence": 0.95,
+      "var": 221302.10496982353,
+      "expected_shortfall": 247409.12044917134,
+      "observations": 191,
+      "var_pct_of_value": 1.7503750446985435,
+      "es_pct_of_value": 1.9568668374125808
+    },
+    "parametric_95pct": {
+      "confidence": 0.95,
+      "monthly_pnl_std": 133335.1597366609,
+      "var": 219316.82109300056
+    },
+    "historical_99pct": {
+      "confidence": 0.99,
+      "var": 257664.3781183081,
+      "expected_shortfall": 278772.50112710136,
+      "observations": 191,
+      "var_pct_of_value": 2.037980151284846,
+      "es_pct_of_value": 2.2049335192162403
+    },
+    "parametric_99pct": {
+      "confidence": 0.99,
+      "monthly_pnl_std": 133335.1597366609,
+      "var": 310183.96538827696
+    }
+  },
+  "robustness_subsamples_10y": {
+    "2010-2019 (post-GFC, low rates)": {
+      "intercept_bp": -0.00029025904966206717,
+      "loadings": {
+        "level": 0.9984410262149737,
+        "slope": 0.4080077997699606,
+        "curvature": -0.06571035828258606
+      },
+      "loading_t_stats": {
+        "level": 261.6270936179993,
+        "slope": 76.28649817903768,
+        "curvature": -11.219947017393698
+      },
+      "r_squared": 0.9985672515022441,
+      "residual_std_bp": 0.6500614929499933,
+      "observations": 119,
+      "factor_volatility_bp": {
+        "level": 15.72780707211918,
+        "slope": 14.403030694304398,
+        "curvature": 13.14768847304158
+      }
+    },
+    "2020-2021 (pandemic easing)": {
+      "intercept_bp": 0.0905526862999897,
+      "loadings": {
+        "level": 1.0093348095580272,
+        "slope": 0.42775865321957024,
+        "curvature": -0.09566304401305764
+      },
+      "loading_t_stats": {
+        "level": 94.37441163876349,
+        "slope": 35.7857710356265,
+        "curvature": -7.089869779314488
+      },
+      "r_squared": 0.9980037033096799,
+      "residual_std_bp": 0.6897956454874686,
+      "observations": 24,
+      "factor_volatility_bp": {
+        "level": 14.53327922911676,
+        "slope": 16.37922437734655,
+        "curvature": 14.925488047169154
+      }
+    },
+    "2022-2023 (tightening)": {
+      "intercept_bp": -0.1239167801400568,
+      "loadings": {
+        "level": 0.9668215843988531,
+        "slope": 0.4256081533680043,
+        "curvature": -0.08746959841278176
+      },
+      "loading_t_stats": {
+        "level": 62.078241777651996,
+        "slope": 30.76703119650691,
+        "curvature": -5.671716168590282
+      },
+      "r_squared": 0.9959599130707232,
+      "residual_std_bp": 0.771028833965913,
+      "observations": 24,
+      "factor_volatility_bp": {
+        "level": 10.389147438420519,
+        "slope": 14.862854118924034,
+        "curvature": 13.35216457774113
+      }
+    },
+    "2024-latest": {
+      "intercept_bp": 0.015970243860465416,
+      "loadings": {
+        "level": 0.9991287637311058,
+        "slope": 0.4318059183292454,
+        "curvature": -0.07210170028406293
+      },
+      "loading_t_stats": {
+        "level": 150.15451568221644,
+        "slope": 32.363051891532024,
+        "curvature": -4.890727682810656
+      },
+      "r_squared": 0.9992978583271577,
+      "residual_std_bp": 0.6831483955594685,
+      "observations": 24,
+      "factor_volatility_bp": {
+        "level": 22.216531779977494,
+        "slope": 13.678095652747123,
+        "curvature": 12.107218774437976
+      }
+    }
+  }
+}
