@@ -1,0 +1,901 @@
+{
+  "data_provenance": {
+    "core_panel": {
+      "source": "FRED (cached download)",
+      "series": [
+        "DGS3MO",
+        "DGS2",
+        "DGS5",
+        "DGS10",
+        "DGS30"
+      ],
+      "tenors_years": [
+        0.25,
+        2.0,
+        5.0,
+        10.0,
+        30.0
+      ],
+      "cache_file": "fred_treasury_yields.csv",
+      "daily_observations": 4239,
+      "first_observation": "2010-01-04",
+      "last_observation": "2026-12-14"
+    },
+    "extended_panel": {
+      "source": "FRED (cached download)",
+      "series": [
+        "DGS3MO",
+        "DGS6MO",
+        "DGS1",
+        "DGS2",
+        "DGS3",
+        "DGS5",
+        "DGS7",
+        "DGS10",
+        "DGS20",
+        "DGS30"
+      ],
+      "tenors_years": [
+        0.25,
+        0.5,
+        1.0,
+        2.0,
+        3.0,
+        5.0,
+        7.0,
+        10.0,
+        20.0,
+        30.0
+      ],
+      "cache_file": "fred_treasury_yields_extended.csv",
+      "daily_observations": 4239,
+      "first_observation": "2010-01-04",
+      "last_observation": "2026-12-14"
+    },
+    "note": "Month-end panels are labelled with calendar month-end dates; the final month uses the last available daily observation. If either source says SYNTHETIC, all numbers are from simulated fallback data."
+  },
+  "sample": {
+    "monthly_curves": 204,
+    "monthly_start_label": "2010-01-31",
+    "monthly_end_label": "2026-12-31",
+    "daily_observations": 4239,
+    "daily_start": "2010-01-04",
+    "daily_end": "2026-12-14"
+  },
+  "curve_fitting": {
+    "nelson_siegel": {
+      "model": "nelson_siegel",
+      "curves_fitted": 204,
+      "rmse_bp": {
+        "mean": 4.447094947806075,
+        "median": 3.9999726482266693,
+        "p95": 9.189729486189837,
+        "max": 15.325428717873299,
+        "worst_curve": "2022-07-31",
+        "best_curve": "2020-09-30",
+        "min": 1.190970189020315
+      },
+      "rmse_by_tenor_bp": {
+        "0.25": 5.043463422097029,
+        "0.5": 2.919258882981131,
+        "1.0": 5.041621328994293,
+        "2.0": 3.3907528868544965,
+        "3.0": 3.552344049693576,
+        "5.0": 3.742836490249084,
+        "7.0": 3.8183371180977397,
+        "10.0": 5.710648761088652,
+        "20.0": 8.542786628944524,
+        "30.0": 5.129754513099776
+      },
+      "mean_residual_by_tenor_bp": {
+        "0.25": -3.3136741047171876,
+        "0.5": 1.5884207082885304,
+        "1.0": 2.4854683979221166,
+        "2.0": 1.2651316495850058,
+        "3.0": -1.0210540666874466,
+        "5.0": -2.1769506592333814,
+        "7.0": 0.8602463988130603,
+        "10.0": -1.8218256285583494,
+        "20.0": 2.1354632233459903,
+        "30.0": -0.0012259197375840637
+      },
+      "parameters": {
+        "beta0": {
+          "median": 3.455063167019612,
+          "q05": 2.069758730045841,
+          "q95": 5.26224397539689,
+          "min": 1.641312533671876,
+          "max": 5.703288908081918,
+          "median_abs_monthly_change": 0.14191316641665974,
+          "share_at_bound": 0.0
+        },
+        "beta1": {
+          "median": -2.147473245356105,
+          "q05": -4.811700519109507,
+          "q95": 1.1165169435994629,
+          "min": -6.674794194879624,
+          "max": 1.7572915855532845,
+          "median_abs_monthly_change": 0.1761177828550724,
+          "share_at_bound": 0.0
+        },
+        "beta2": {
+          "median": -2.4091957905501413,
+          "q05": -5.641848247242158,
+          "q95": 2.359438788324379,
+          "min": -6.317411831167975,
+          "max": 7.246657408286613,
+          "median_abs_monthly_change": 0.3141072815082966,
+          "share_at_bound": 0.0
+        },
+        "tau": {
+          "median": 2.2279547676330873,
+          "q05": 0.678281344064842,
+          "q95": 5.260241067967839,
+          "min": 0.10000000000001175,
+          "max": 14.999999999999993,
+          "median_abs_monthly_change": 0.2579447171504885,
+          "share_at_bound": 0.0196078431372549
+        }
+      }
+    },
+    "svensson": {
+      "model": "svensson",
+      "curves_fitted": 204,
+      "rmse_bp": {
+        "mean": 2.2902916576634764,
+        "median": 1.9635142657851379,
+        "p95": 4.982772692324729,
+        "max": 8.458054541979791,
+        "worst_curve": "2022-09-30",
+        "best_curve": "2013-08-31",
+        "min": 0.5388073515222055
+      },
+      "rmse_by_tenor_bp": {
+        "0.25": 2.1937107594796066,
+        "0.5": 2.580158672661791,
+        "1.0": 2.345395477443851,
+        "2.0": 2.0220985293626255,
+        "3.0": 1.9955151415162793,
+        "5.0": 1.8706830626105162,
+        "7.0": 2.605283984248073,
+        "10.0": 3.944089251880532,
+        "20.0": 3.8368721397063545,
+        "30.0": 2.1117193905195877
+      },
+      "mean_residual_by_tenor_bp": {
+        "0.25": -0.9451840810379425,
+        "0.5": 1.2086318799621774,
+        "1.0": -0.12158289069587828,
+        "2.0": 0.06517559147891692,
+        "3.0": -0.2729175938241268,
+        "5.0": -0.49396430197811614,
+        "7.0": 1.9048379221431904,
+        "10.0": -1.86445404464422,
+        "20.0": 0.6388110188224247,
+        "30.0": -0.12010875303476333
+      },
+      "parameters": {
+        "beta0": {
+          "median": 3.189582799461,
+          "q05": -0.3315002680572866,
+          "q95": 8.075940249708825,
+          "min": -1.9999999999999998,
+          "max": 8.788589901502611,
+          "median_abs_monthly_change": 0.28055561586326316,
+          "share_at_bound": 0.0196078431372549
+        },
+        "beta1": {
+          "median": -2.0872208409259603,
+          "q05": -7.670638088675597,
+          "q95": 3.6028435147118745,
+          "min": -8.136042318065128,
+          "max": 4.992053529710972,
+          "median_abs_monthly_change": 0.32620581827898065,
+          "share_at_bound": 0.0
+        },
+        "beta2": {
+          "median": 2.3109741386074957e-07,
+          "q05": -4.887437090312422,
+          "q95": 5.335164308385222,
+          "min": -6.319991636409777,
+          "max": 10.853558404249357,
+          "median_abs_monthly_change": 0.5501904725167037,
+          "share_at_bound": 0.0
+        },
+        "beta3": {
+          "median": -1.8368767587263752,
+          "q05": -14.999999995151441,
+          "q95": 13.12133771699578,
+          "min": -14.999999999999998,
+          "max": 14.999999999999998,
+          "median_abs_monthly_change": 1.2064208320026388,
+          "share_at_bound": 0.11764705882352941
+        },
+        "tau1": {
+          "median": 1.000124571539517,
+          "q05": 0.2769405497646881,
+          "q95": 7.191018689347817,
+          "min": 0.10000000000000006,
+          "max": 9.247463832399513,
+          "median_abs_monthly_change": 0.32175489271164004,
+          "share_at_bound": 0.0196078431372549
+        },
+        "tau2": {
+          "median": 13.657917500789285,
+          "q05": 1.2195342720981803,
+          "q95": 24.269021246339378,
+          "min": 0.98388116257623,
+          "max": 29.99999999999999,
+          "median_abs_monthly_change": 0.5259471060876795,
+          "share_at_bound": 0.00980392156862745
+        }
+      }
+    },
+    "latest_curve": {
+      "observed_pct": {
+        "0.25": 4.39,
+        "0.5": 4.58,
+        "1.0": 4.69,
+        "2.0": 4.72,
+        "3.0": 4.7,
+        "5.0": 4.7,
+        "7.0": 4.76,
+        "10.0": 4.86,
+        "20.0": 5.28,
+        "30.0": 5.24
+      },
+      "nelson_siegel": {
+        "date_label": "2026-12-31",
+        "params": {
+          "beta0": 5.6414136627539895,
+          "beta1": -1.1009985301392693,
+          "beta2": -0.5761390301289482,
+          "tau": 6.30402484064
+        },
+        "rmse_bp": 8.659503605398898,
+        "residuals_bp": {
+          "0.25": -16.083419804746768,
+          "0.5": 1.8729296861153877,
+          "1.0": 10.783912843814036,
+          "2.0": 9.620747235831484,
+          "3.0": 3.512090739049256,
+          "5.0": -4.41891225622939,
+          "7.0": -5.838308459117236,
+          "10.0": -5.8474946061513045,
+          "20.0": 12.093705932980114,
+          "30.0": -5.695251195675155
+        }
+      },
+      "svensson": {
+        "date_label": "2026-12-31",
+        "params": {
+          "beta0": 2.5903057904336326,
+          "beta1": 1.633691009636517,
+          "beta2": 2.9967081663499626,
+          "beta3": 8.376716744216916,
+          "tau1": 1.0936449694258805,
+          "tau2": 15.117132666272148
+        },
+        "rmse_bp": 2.348814807395551,
+        "residuals_bp": {
+          "0.25": -2.3758722705559343,
+          "0.5": 3.4926990529042357,
+          "1.0": 0.10175849913061086,
+          "2.0": -2.1908135507239024,
+          "3.0": -0.5742428163972413,
+          "5.0": 2.3739437457604318,
+          "7.0": 1.9449343943646724,
+          "10.0": -4.133215835104398,
+          "20.0": 2.2228160587125068,
+          "30.0": -0.8620078764378647
+        }
+      }
+    }
+  },
+  "pca": {
+    "basis": "covariance of monthly yield changes (bp), extended panel",
+    "observations": 203,
+    "tenors_years": [
+      0.25,
+      0.5,
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      7.0,
+      10.0,
+      20.0,
+      30.0
+    ],
+    "variance_explained": {
+      "PC1": 0.7929449138825487,
+      "PC2": 0.13479220772202427,
+      "PC3": 0.05491953283737191,
+      "PC4": 0.010018164032233103,
+      "PC5": 0.0033645694397410955,
+      "PC6": 0.0018735699924749937,
+      "PC7": 0.0009428107778091799,
+      "PC8": 0.0005721228049540991,
+      "PC9": 0.0003899998399415954,
+      "PC10": 0.00018210867090111857
+    },
+    "cumulative_variance_explained": {
+      "PC1": 0.7929449138825487,
+      "PC2": 0.927737121604573,
+      "PC3": 0.9826566544419449,
+      "PC4": 0.992674818474178,
+      "PC5": 0.9960393879139191,
+      "PC6": 0.9979129579063941,
+      "PC7": 0.9988557686842033,
+      "PC8": 0.9994278914891574,
+      "PC9": 0.999817891329099,
+      "PC10": 1.0000000000000002
+    },
+    "score_volatility_bp": {
+      "PC1": 59.53017359635231,
+      "PC2": 24.544152087635712,
+      "PC3": 15.66675519409313,
+      "PC4": 6.691287791957744,
+      "PC5": 3.8777551925756026,
+      "PC6": 2.893680656245789,
+      "PC7": 2.0527114715826267,
+      "PC8": 1.5990434681481664,
+      "PC9": 1.3202247024872469,
+      "PC10": 0.9021545679690445
+    },
+    "loadings": {
+      "PC1": {
+        "0.25": 0.1150844333920349,
+        "0.5": 0.1673146835124281,
+        "1.0": 0.22033181846280075,
+        "2.0": 0.31435029989806773,
+        "3.0": 0.35233731447325967,
+        "5.0": 0.39363584598923856,
+        "7.0": 0.39920559026570657,
+        "10.0": 0.3828614098903747,
+        "20.0": 0.3480691053523791,
+        "30.0": 0.3243583228429734
+      },
+      "PC2": {
+        "0.25": -0.5025330594681049,
+        "0.5": -0.4882317123317135,
+        "1.0": -0.42880852258124674,
+        "2.0": -0.25870664973134305,
+        "3.0": -0.13247987769847475,
+        "5.0": 0.055112501843657624,
+        "7.0": 0.1568220922030631,
+        "10.0": 0.22467262825195336,
+        "20.0": 0.28294892422777174,
+        "30.0": 0.2873414023370691
+      },
+      "PC3": {
+        "0.25": -0.45982777459451013,
+        "0.5": -0.25526968541990747,
+        "1.0": -0.01896079166859852,
+        "2.0": 0.3452005502569404,
+        "3.0": 0.40545928767849526,
+        "5.0": 0.2925526276428782,
+        "7.0": 0.11175427934549319,
+        "10.0": -0.10615771774261608,
+        "20.0": -0.3616129808077268,
+        "30.0": -0.4465043920457913
+      }
+    },
+    "reconstruction_rmse_bp": {
+      "1_pc": 9.59591201747752,
+      "2_pc": 5.668927908572137,
+      "3_pc": 2.7772165492058942
+    }
+  },
+  "pca_vs_level_slope_curvature": {
+    "score_correlations_with_lsc": {
+      "PC1": {
+        "level": 0.9956001305617767,
+        "slope": 0.64191589967349,
+        "curvature": 0.6376977215885596
+      },
+      "PC2": {
+        "level": -0.05206873390377862,
+        "slope": 0.718742044515967,
+        "curvature": 0.3526678398019482
+      },
+      "PC3": {
+        "level": -0.06416220194715068,
+        "slope": 0.22312339005284393,
+        "curvature": 0.6676965019058878
+      }
+    },
+    "core_tenor_reconstruction_rmse_bp": {
+      "three_pcs": 2.9621030628570852,
+      "level_slope_curvature_ols": 3.294366062127462,
+      "note": "Both scored in-sample on monthly changes at the core tenors; PCs are estimated on the extended 10-tenor panel, LSC loadings by OLS on the same core-tenor changes. In-sample fit favours whichever basis was fitted to the scored data, so treat this as descriptive."
+    }
+  },
+  "historical_scenarios": [
+    {
+      "scenario": "2013 taper tantrum",
+      "window_rationale": "Start is the 2013 low in the 10Y yield (1.66%); end is the early-September local peak (2.98%) before the September FOMC meeting decided against tapering.",
+      "start_date": "2013-05-01",
+      "end_date": "2013-09-05",
+      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "start_curve_pct": {
+        "0.25": 0.06,
+        "2.0": 0.2,
+        "5.0": 0.65,
+        "10.0": 1.66,
+        "30.0": 2.83
+      },
+      "end_curve_pct": {
+        "0.25": 0.02,
+        "2.0": 0.52,
+        "5.0": 1.85,
+        "10.0": 2.98,
+        "30.0": 3.88
+      },
+      "yield_change_bp_extended_panel": {
+        "0.25": -3.9999999999999996,
+        "0.5": -2.0000000000000004,
+        "1.0": 5.0,
+        "2.0": 32.0,
+        "3.0": 67.0,
+        "5.0": 120.00000000000001,
+        "7.0": 138.0,
+        "10.0": 132.0,
+        "20.0": 120.00000000000001,
+        "30.0": 104.99999999999999
+      },
+      "portfolio_value_start": 13118872.930978734,
+      "portfolio_value_end": 12239152.181341603,
+      "total_pnl": -879720.7496371291,
+      "total_pnl_pct_of_start_value": -6.705764696902949,
+      "dv01_by_tenor_at_start": {
+        "0.25": 49.962525296057365,
+        "2.0": 596.414352143598,
+        "5.0": 1923.7441860568047,
+        "10.0": 3337.4043855197256,
+        "30.0": 2526.017415457184
+      },
+      "modified_duration_at_start": 6.428557475054516,
+      "pnl_by_maturity_bucket": {
+        "0.25": 199.90004872553982,
+        "2.0": -18994.220636026002,
+        "5.0": -222816.73565953644,
+        "10.0": -410644.0915797935,
+        "30.0": -227465.60181049875
+      },
+      "factor_changes_bp": {
+        "level": 77.0,
+        "slope": 136.0,
+        "curvature": 112.00000000000001
+      },
+      "factor_dv01_at_start": {
+        "level": 8360.8319427775,
+        "slope": 2713.3051717865565,
+        "curvature": -816.2886185803217
+      },
+      "pnl_by_factor_linear": {
+        "level": -643784.0595938675,
+        "slope": -369009.5033629717,
+        "curvature": 91424.32528099604
+      },
+      "linear_factor_pnl_total": -921369.2376758432,
+      "residual_exact_minus_linear": 41648.488038714044
+    },
+    {
+      "scenario": "March 2020 COVID rally (calendar month)",
+      "window_rationale": "Calendar March 2020: flight-to-quality rally plus emergency policy easing; front-end yields collapsed most.",
+      "start_date": "2020-02-28",
+      "end_date": "2020-03-31",
+      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "start_curve_pct": {
+        "0.25": 1.27,
+        "2.0": 0.86,
+        "5.0": 0.89,
+        "10.0": 1.13,
+        "30.0": 1.65
+      },
+      "end_curve_pct": {
+        "0.25": 0.11,
+        "2.0": 0.23,
+        "5.0": 0.37,
+        "10.0": 0.7,
+        "30.0": 1.35
+      },
+      "yield_change_bp_extended_panel": {
+        "0.25": -115.99999999999999,
+        "0.5": -96.00000000000001,
+        "1.0": -80.0,
+        "2.0": -63.0,
+        "3.0": -56.00000000000001,
+        "5.0": -52.0,
+        "7.0": -48.0,
+        "10.0": -42.99999999999999,
+        "20.0": -31.000000000000007,
+        "30.0": -29.999999999999982
+      },
+      "portfolio_value_start": 13568357.245272947,
+      "portfolio_value_end": 13980569.82402401,
+      "total_pnl": 412212.5787510637,
+      "total_pnl_pct_of_start_value": 3.038043377687992,
+      "dv01_by_tenor_at_start": {
+        "0.25": 49.21743675166068,
+        "2.0": 584.7824883087188,
+        "5.0": 1896.449416885119,
+        "10.0": 3534.922621766589,
+        "30.0": 3612.6208008237945
+      },
+      "modified_duration_at_start": 7.132766767257383,
+      "pnl_by_maturity_bucket": {
+        "0.25": 5750.449877054896,
+        "2.0": 37189.3758737375,
+        "5.0": 100158.72731836373,
+        "10.0": 155617.6471951967,
+        "30.0": 113496.37848671083
+      },
+      "factor_changes_bp": {
+        "level": -60.80000000000002,
+        "slope": 73.00000000000001,
+        "curvature": 54.99999999999999
+      },
+      "factor_dv01_at_start": {
+        "level": 9537.583855840634,
+        "slope": 3544.6307189254994,
+        "curvature": -1399.3526222926366
+      },
+      "pnl_by_factor_linear": {
+        "level": 579885.0984351108,
+        "slope": -258758.0424815615,
+        "curvature": 76964.394226095
+      },
+      "linear_factor_pnl_total": 398091.4501796443,
+      "residual_exact_minus_linear": 14121.128571419395
+    },
+    {
+      "scenario": "March 2020 dash-for-cash (9-18 Mar)",
+      "window_rationale": "Within March 2020, the liquidity-driven sell-off leg: long yields rose sharply (10Y 0.54% to 1.18%) while bills rallied, a steepening twist rather than a parallel shift.",
+      "start_date": "2020-03-09",
+      "end_date": "2020-03-18",
+      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "start_curve_pct": {
+        "0.25": 0.33,
+        "2.0": 0.38,
+        "5.0": 0.46,
+        "10.0": 0.54,
+        "30.0": 0.99
+      },
+      "end_curve_pct": {
+        "0.25": 0.02,
+        "2.0": 0.54,
+        "5.0": 0.79,
+        "10.0": 1.18,
+        "30.0": 1.77
+      },
+      "yield_change_bp_extended_panel": {
+        "0.25": -31.0,
+        "0.5": -19.0,
+        "1.0": -10.0,
+        "2.0": 16.000000000000004,
+        "3.0": 26.0,
+        "5.0": 33.0,
+        "7.0": 52.0,
+        "10.0": 63.99999999999999,
+        "20.0": 73.00000000000001,
+        "30.0": 78.0
+      },
+      "portfolio_value_start": 14163477.893476954,
+      "portfolio_value_end": 13552186.081419632,
+      "total_pnl": -611291.812057323,
+      "total_pnl_pct_of_start_value": -4.315972507987293,
+      "dv01_by_tenor_at_start": {
+        "0.25": 49.79451297530115,
+        "2.0": 593.211656634689,
+        "5.0": 1945.6779301705242,
+        "10.0": 3769.9214514366568,
+        "30.0": 4421.012187928403
+      },
+      "modified_duration_at_start": 7.610855059907405,
+      "pnl_by_maturity_bucket": {
+        "0.25": 1546.6177733393852,
+        "2.0": -9468.741545053199,
+        "5.0": -63579.44746302534,
+        "10.0": -233038.42580378288,
+        "30.0": -306751.815018801
+      },
+      "factor_changes_bp": {
+        "level": 32.00000000000001,
+        "slope": 95.0,
+        "curvature": 33.00000000000001
+      },
+      "factor_dv01_at_start": {
+        "level": 10591.514657742266,
+        "slope": 4187.589112946498,
+        "curvature": -1814.3736277275857
+      },
+      "pnl_by_factor_linear": {
+        "level": -338928.46904775256,
+        "slope": -397820.96572991734,
+        "curvature": 59874.32971501034
+      },
+      "linear_factor_pnl_total": -676875.1050626596,
+      "residual_exact_minus_linear": 65583.29300533654
+    },
+    {
+      "scenario": "2022 tightening sell-off",
+      "window_rationale": "From the last observation of 2021 to the 2022 peak in the 10Y yield (4.25% on 2022-10-24); front-end yields rose most as policy-rate expectations repriced.",
+      "start_date": "2021-12-31",
+      "end_date": "2022-10-24",
+      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "start_curve_pct": {
+        "0.25": 0.06,
+        "2.0": 0.73,
+        "5.0": 1.26,
+        "10.0": 1.52,
+        "30.0": 1.9
+      },
+      "end_curve_pct": {
+        "0.25": 4.16,
+        "2.0": 4.5,
+        "5.0": 4.36,
+        "10.0": 4.25,
+        "30.0": 4.4
+      },
+      "yield_change_bp_extended_panel": {
+        "0.25": 410.00000000000006,
+        "0.5": 432.99999999999994,
+        "1.0": 422.00000000000006,
+        "2.0": 377.0,
+        "3.0": 355.0,
+        "5.0": 310.00000000000006,
+        "7.0": 286.99999999999994,
+        "10.0": 273.0,
+        "20.0": 265.0,
+        "30.0": 250.00000000000006
+      },
+      "portfolio_value_start": 13290627.587626839,
+      "portfolio_value_end": 11146015.394042091,
+      "total_pnl": -2144612.1935847476,
+      "total_pnl_pct_of_start_value": -16.13627482558698,
+      "dv01_by_tenor_at_start": {
+        "0.25": 49.962525296057365,
+        "2.0": 587.0495351977286,
+        "5.0": 1855.25007304084,
+        "10.0": 3388.381417882994,
+        "30.0": 3347.738649058748
+      },
+      "modified_duration_at_start": 6.9435262854462225,
+      "pnl_by_maturity_bucket": {
+        "0.25": -19975.63456160482,
+        "2.0": -209485.1303112195,
+        "5.0": -525860.4945600075,
+        "10.0": -801735.6061553028,
+        "30.0": -587555.3279966131
+      },
+      "factor_changes_bp": {
+        "level": 324.00000000000006,
+        "slope": -137.0,
+        "curvature": -62.99999999999994
+      },
+      "factor_dv01_at_start": {
+        "level": 9102.334799800541,
+        "slope": 3302.7592931202466,
+        "curvature": -1259.7809631999019
+      },
+      "pnl_by_factor_linear": {
+        "level": -2949156.4751353757,
+        "slope": 452478.02315747377,
+        "curvature": -79366.20068159375
+      },
+      "linear_factor_pnl_total": -2576044.652659496,
+      "residual_exact_minus_linear": 431432.4590747482
+    }
+  ],
+  "hedging": {
+    "design": "Rolling 60-month trailing estimation, one-month holding period, exact repricing, constant tenors, no transaction costs or funding.",
+    "estimation_window_months": 60,
+    "evaluation_months": 143,
+    "evaluation_start": "2015-02-28",
+    "evaluation_end": "2026-12-31",
+    "hedge_instruments_years": [
+      2.0,
+      10.0,
+      30.0
+    ],
+    "single_factor_instrument_years": [
+      10.0
+    ],
+    "strategies": {
+      "unhedged": {
+        "monthly_pnl_mean": -16376.308007624664,
+        "monthly_pnl_std": 167688.39213192568,
+        "mean_abs_monthly_pnl": 128890.5296803305,
+        "worst_month_pnl": -458527.7369570341,
+        "worst_month": "2022-09-30",
+        "best_month_pnl": 448205.290065337,
+        "variance_reduction_vs_unhedged_pct": 0.0
+      },
+      "level_only": {
+        "monthly_pnl_mean": 594.480405684297,
+        "monthly_pnl_std": 20048.789571060624,
+        "mean_abs_monthly_pnl": 14124.947323305436,
+        "worst_month_pnl": -56001.97734169339,
+        "worst_month": "2016-02-29",
+        "best_month_pnl": 81801.63784884947,
+        "variance_reduction_vs_unhedged_pct": 98.57054557277284,
+        "share_of_months_abs_pnl_below_unhedged": 0.9230769230769231,
+        "mean_abs_hedge_face_by_tenor": {
+          "10.0": 10281158.430087848
+        },
+        "mean_abs_monthly_hedge_turnover": 90129.56670417024
+      },
+      "level_slope_curvature": {
+        "monthly_pnl_mean": 892.5340076810603,
+        "monthly_pnl_std": 7237.5356132983725,
+        "mean_abs_monthly_pnl": 5592.199122772249,
+        "worst_month_pnl": -16574.34242340095,
+        "worst_month": "2022-05-31",
+        "best_month_pnl": 24371.86891005613,
+        "variance_reduction_vs_unhedged_pct": 99.81371605506902,
+        "share_of_months_abs_pnl_below_unhedged": 0.972027972027972,
+        "mean_abs_hedge_face_by_tenor": {
+          "2.0": 6736275.5892433,
+          "10.0": 7373716.5338933505,
+          "30.0": 756293.7712266345
+        },
+        "mean_abs_monthly_hedge_turnover": 339216.1839660536
+      },
+      "pc1_only": {
+        "monthly_pnl_mean": -559.8046544697393,
+        "monthly_pnl_std": 15356.056219508606,
+        "mean_abs_monthly_pnl": 11794.993562895726,
+        "worst_month_pnl": -52019.30347389405,
+        "worst_month": "2022-07-31",
+        "best_month_pnl": 47431.88443448572,
+        "variance_reduction_vs_unhedged_pct": 99.1614028429342,
+        "share_of_months_abs_pnl_below_unhedged": 0.9230769230769231,
+        "mean_abs_hedge_face_by_tenor": {
+          "10.0": 9654878.11918985
+        },
+        "mean_abs_monthly_hedge_turnover": 59219.597612677666
+      },
+      "pc1_pc2_pc3": {
+        "monthly_pnl_mean": 461.0711081302005,
+        "monthly_pnl_std": 5883.108748269244,
+        "mean_abs_monthly_pnl": 4396.294038888134,
+        "worst_month_pnl": -19184.359485750174,
+        "worst_month": "2021-06-30",
+        "best_month_pnl": 21793.07520965467,
+        "variance_reduction_vs_unhedged_pct": 99.87691425701105,
+        "share_of_months_abs_pnl_below_unhedged": 0.965034965034965,
+        "mean_abs_hedge_face_by_tenor": {
+          "2.0": 6127686.565914888,
+          "10.0": 7171467.704373396,
+          "30.0": 951510.5796605119
+        },
+        "mean_abs_monthly_hedge_turnover": 270799.839788286
+      }
+    }
+  },
+  "var_backtest": {
+    "method": "One-day VaR forecast from trailing 250 daily hypothetical P&Ls (exact repricing, constant tenors); exceedance = realised loss above forecast VaR.",
+    "window_days": 250,
+    "forecast_start": "2011-01-03",
+    "forecast_end": "2026-12-14",
+    "results": {
+      "historical_95pct": {
+        "forecasts": 3988,
+        "exceedances": 219,
+        "exceedance_rate": 0.05491474423269809,
+        "expected_exceedances": 199.40000000000018,
+        "kupiec_lr": 1.9679603094286904,
+        "kupiec_p_value": 0.160664530141757,
+        "mean_forecast_var": 58096.71244500076,
+        "max_consecutive_exceedances": 3,
+        "mean_excess_loss_beyond_var": 20100.457696836966,
+        "exceedances_by_year": {
+          "2011": 9,
+          "2012": 9,
+          "2013": 15,
+          "2014": 11,
+          "2015": 23,
+          "2016": 12,
+          "2017": 8,
+          "2018": 15,
+          "2019": 20,
+          "2020": 12,
+          "2021": 15,
+          "2022": 25,
+          "2023": 8,
+          "2024": 14,
+          "2025": 6,
+          "2026": 17
+        }
+      },
+      "gaussian_95pct": {
+        "forecasts": 3988,
+        "exceedances": 188,
+        "exceedance_rate": 0.04714142427281846,
+        "expected_exceedances": 199.40000000000018,
+        "kupiec_lr": 0.6988121479018901,
+        "kupiec_p_value": 0.4031831178262595,
+        "mean_forecast_var": 60590.8351324404,
+        "max_consecutive_exceedances": 3,
+        "mean_excess_loss_beyond_var": 20868.454588788005,
+        "exceedances_by_year": {
+          "2011": 11,
+          "2012": 5,
+          "2013": 16,
+          "2014": 10,
+          "2015": 24,
+          "2016": 9,
+          "2017": 7,
+          "2018": 11,
+          "2019": 20,
+          "2020": 9,
+          "2021": 8,
+          "2022": 22,
+          "2023": 4,
+          "2024": 13,
+          "2025": 6,
+          "2026": 13
+        }
+      },
+      "historical_99pct": {
+        "forecasts": 3988,
+        "exceedances": 48,
+        "exceedance_rate": 0.012036108324974924,
+        "expected_exceedances": 39.88000000000004,
+        "kupiec_lr": 1.5680139805340332,
+        "kupiec_p_value": 0.21049566642768464,
+        "mean_forecast_var": 86508.62418339963,
+        "max_consecutive_exceedances": 2,
+        "mean_excess_loss_beyond_var": 24413.779205577102,
+        "exceedances_by_year": {
+          "2011": 2,
+          "2012": 1,
+          "2013": 3,
+          "2014": 2,
+          "2015": 6,
+          "2016": 2,
+          "2018": 3,
+          "2019": 9,
+          "2020": 4,
+          "2021": 2,
+          "2022": 7,
+          "2024": 3,
+          "2026": 4
+        },
+        "exceedances_last_250_days": 4,
+        "traffic_light_last_250_days": "green"
+      },
+      "gaussian_99pct": {
+        "forecasts": 3988,
+        "exceedances": 57,
+        "exceedance_rate": 0.014292878635907722,
+        "expected_exceedances": 39.88000000000004,
+        "kupiec_lr": 6.5524447748057355,
+        "kupiec_p_value": 0.01047401438985788,
+        "mean_forecast_var": 85583.28635009014,
+        "max_consecutive_exceedances": 2,
+        "mean_excess_loss_beyond_var": 22390.013196047523,
+        "exceedances_by_year": {
+          "2011": 2,
+          "2012": 1,
+          "2013": 7,
+          "2014": 3,
+          "2015": 6,
+          "2016": 1,
+          "2018": 2,
+          "2019": 12,
+          "2020": 3,
+          "2021": 2,
+          "2022": 7,
+          "2024": 3,
+          "2025": 1,
+          "2026": 7
+        },
+        "exceedances_last_250_days": 7,
+        "traffic_light_last_250_days": "yellow"
+      }
+    }
+  }
+}
