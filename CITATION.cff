@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+message: "If you use this work, please cite it as below."
+title: "Treasury Yield Curve and Interest Rate Risk"
+abstract: "Interest rate risk analysis on public FRED Treasury constant-maturity yields (2010-2026): level/slope/curvature factors, Nelson-Siegel and Svensson curve fitting, principal components of yield changes, historical scenario replays, out-of-sample factor hedging, and rolling Value at Risk backtests on an illustrative portfolio."
+type: software
+version: 0.1.0
+date-released: 2026-12-17
+repository-code: "https://github.com/ahmedkhubaib47/treasury-yield-curve-risk-modeling"
+url: "https://github.com/ahmedkhubaib47/treasury-yield-curve-risk-modeling"
+authors:
+  - family-names: "Khubaib"
+    given-names: "Ahmed"
+    affiliation: "Georgia State University"
+keywords:
+  - interest rate risk
+  - yield curve
+  - Nelson-Siegel
+  - Svensson
+  - principal component analysis
+  - Value at Risk
+  - backtesting
+  - FRED

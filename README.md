@@ -1,12 +1,27 @@
 # Treasury Yield Curve and Interest Rate Risk
 
-**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
+Ahmed Khubaib — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS
+
+## Abstract
 
 Interest rate risk analysis using public Treasury yield data: fitting
 Nelson–Siegel and Svensson curves, decomposing curve movements into
 level/slope/curvature and principal-component factors, replaying
 historical stress episodes on an illustrative portfolio, testing
 factor hedges out of sample, and backtesting Value at Risk.
+
+## Research question and contribution
+
+How much interest rate risk does a duration-only view miss when the
+Treasury curve twists and bends, and how well do interpretable
+level/slope/curvature factors, Nelson–Siegel/Svensson curve fits, and
+principal components capture that risk out of sample? The contribution
+is a single reproducible pipeline that answers the question on the same
+public data from four angles — factor loadings and their stability,
+curve-fit accuracy versus parameter identifiability, historical
+scenario replays with P&L decomposition, and strictly out-of-sample
+factor hedging and rolling VaR backtests — so the methods can be
+compared on identical inputs rather than in isolation.
 
 ## Problem
 
@@ -42,6 +57,28 @@ synthetic history and records that in the results summaries — check
 `results/extended_summary.json` before quoting any number. **All
 results below use real FRED data.**
 
+**Access and reuse.** The series are Board of Governors H.15
+constant-maturity yields retrieved through FRED; no account or API key
+is needed for the `fredgraph.csv` endpoint used here. Cite the Board
+of Governors as the source and FRED (Federal Reserve Bank of St.
+Louis) as the access route, and check the FRED terms of use before
+redistributing downloaded data. Raw downloads are not committed to
+this repository (git-ignored cache); the committed results files
+record the series, sample, and provenance needed to re-download the
+same panel.
+
+## Methods
+
+Curve models are fitted by variable projection (grid search over decay
+parameters with closed-form betas, then bounded nonlinear refinement);
+factor exposures come from OLS of tenor yield changes on
+level/slope/curvature changes; principal components are taken from the
+covariance matrix of monthly yield changes; scenario and hedge P&Ls
+use exact repricing of a stated illustrative portfolio; and VaR is
+computed by historical simulation and a Gaussian parametric model,
+backtested with Kupiec coverage tests. Full detail is under
+Methodology notes below.
+
 ## Implementation
 
 A Python package (`src/yieldcurve/`) with:
@@ -67,7 +104,7 @@ A Python package (`src/yieldcurve/`) with:
 - `backtest.py` — rolling one-day VaR backtest on daily hypothetical
   P&L, Kupiec coverage tests, Basel traffic-light zones
 
-### How to run
+## Reproducibility
 
 ```bash
 pip install -r requirements.txt
@@ -75,6 +112,19 @@ python scripts/run_analysis.py            # factors, OLS, scenarios, monthly VaR
 python scripts/run_extended_analysis.py   # curve fitting, PCA, replays, hedging, VaR backtest
 python -m unittest discover -s tests -v   # 35 tests
 ```
+
+Environment: Python 3.10 or later with the pinned-minimum versions in
+`requirements.txt` (NumPy, pandas, SciPy, Matplotlib, Requests). The
+headline analysis is deterministic given the downloaded FRED panel —
+no random seed affects the reported results; the only seeded random
+draws are in the clearly labeled synthetic fallback (seed 42), which
+is not used for any number reported here. Because FRED revises and
+extends the series, a later re-download can shift the latest curve and
+the final partial month; the committed `results/summary.json` and
+`results/extended_summary.json` record the sample actually used
+(2010-01-04 to 2026-12-14, accessed 2026-12-15), and
+`data_provenance` in each file states whether real or synthetic data
+produced it. Test counts and commands are as shown above.
 
 Outputs: `results/summary.json` and `results/extended_summary.json`
 (full numerical detail), `results/extended_results.md` (tables), PNG
@@ -363,3 +413,22 @@ before being presented as the original project's results.
   government bond yields. *Journal of Econometrics* 130(2).
 - Kupiec, P. H. (1995). Techniques for verifying the accuracy of risk
   measurement models. *Journal of Derivatives* 3(2).
+- Board of Governors of the Federal Reserve System. H.15 Selected
+  Interest Rates: Market Yield on U.S. Treasury Securities at Constant
+  Maturity (series DGS3MO–DGS30), retrieved from FRED, Federal Reserve
+  Bank of St. Louis. https://fred.stlouisfed.org
+
+## Citation
+
+If you use this work, please cite it as below (see also
+[`CITATION.cff`](CITATION.cff)):
+
+```bibtex
+@software{khubaib_treasury_yield_curve_risk_modeling_2026,
+  author  = {Khubaib, Ahmed},
+  title   = {Treasury Yield Curve and Interest Rate Risk},
+  year    = {2026},
+  version = {0.1.0},
+  url     = {https://github.com/ahmedkhubaib47/treasury-yield-curve-risk-modeling}
+}
+```
