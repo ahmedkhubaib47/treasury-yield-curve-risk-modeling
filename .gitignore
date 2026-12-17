@@ -5,6 +5,7 @@ venv/
 .env
 .ipynb_checkpoints/
 data/raw/
+# Cached FRED downloads under data/ (re-downloaded by the scripts)
 *.csv
-!data/sample/*.csv
 .pytest_cache/
+.DS_Store

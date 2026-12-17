@@ -5,7 +5,7 @@ zero-coupon book (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y) held at
 constant tenors: each day it is repriced exactly off that day's curve,
 and daily P&L is the change in value. This is a *hypothetical* P&L
 series in the regulatory-backtesting sense -- it contains no trading,
-ageing, roll-down, funding or costs, only curve moves applied to fixed
+aging, roll-down, funding or costs, only curve moves applied to fixed
 exposures. That is the right input for testing whether a VaR model
 captures curve-move risk, and the wrong input for claiming what a real
 book would have earned.

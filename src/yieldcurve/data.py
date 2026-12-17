@@ -15,7 +15,7 @@ Two panels are used:
   PCA meaningfully identified (a 6-parameter Svensson fit to 5 points
   would interpolate rather than estimate).
 
-If a download is unavailable (offline environment), a clearly labelled
+If a download is unavailable (offline environment), a clearly labeled
 synthetic yield history is generated instead so the pipeline still runs;
 the provenance is recorded in the results summary either way and must be
 checked before quoting any number. Downloaded panels are cached as CSV
@@ -118,7 +118,7 @@ def synthetic_yields(
     """Generate a synthetic daily yield history (fallback only).
 
     A three-factor (level/slope/curvature) Gaussian process with
-    mean reversion, calibrated loosely to post-2010 Treasury behaviour.
+    mean reversion, calibrated loosely to post-2010 Treasury behavior.
     Factor loadings are defined at the core tenors and interpolated for
     any other tenor, so the core-tenor output is unchanged. This is
     simulated data for pipeline testing, not market data.
@@ -212,9 +212,9 @@ def load_extended_yields(
 def month_end(frame: pd.DataFrame) -> pd.DataFrame:
     """Resample daily yields to month-end observations.
 
-    The index is labelled with the calendar month-end; the value is the
+    The index is labeled with the calendar month-end; the value is the
     last available observation within that month (so the final, partial
-    month is labelled with its month-end date). Rows with any missing
+    month is labeled with its month-end date). Rows with any missing
     tenor are dropped so factor construction always uses a complete
     curve.
     """

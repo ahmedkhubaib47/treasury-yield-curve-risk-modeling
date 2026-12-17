@@ -1,5 +1,7 @@
 # Treasury Yield Curve and Interest Rate Risk
 
+**Ahmed Khubaib** — MS in Quantitative Risk Analysis and Management, Georgia State University (expected May 2027); BSc (Hons) Management Science, LUMS.
+
 Interest rate risk analysis using public Treasury yield data: fitting
 Nelson–Siegel and Svensson curves, decomposing curve movements into
 level/slope/curvature and principal-component factors, replaying
@@ -12,7 +14,7 @@ A single duration number assumes parallel yield shifts. Real curve
 movements twist and bend — the 2022 sell-off was front-end led, March
 2020 contained a rally and a liquidity sell-off in the same month, and
 the 2013 taper tantrum steepened the curve — so factor-based
-sensitivity gives a more honest picture of interest rate risk. The
+sensitivity gives a more complete picture of interest rate risk. The
 Orange County portfolio losses are the classic case study of leverage
 meeting duration.
 
@@ -31,10 +33,10 @@ endpoint (no API key required), accessed 2026-12-15. Two panels:
 
 Sample: 4,239 daily observations, 2010-01-04 to 2026-12-14 (latest
 available at access), giving 204 month-end curves (January 2010 –
-December 2026; month-end rows are labelled with the calendar
+December 2026; month-end rows are labeled with the calendar
 month-end and the final partial month uses the 2026-12-14 observation).
 Downloads are cached as CSV under `data/` (git-ignored). If the
-download is unavailable, the pipeline falls back to a clearly labelled
+download is unavailable, the pipeline falls back to a clearly labeled
 synthetic history and records that in the results summaries — check
 `data_provenance` in `results/summary.json` and
 `results/extended_summary.json` before quoting any number. **All
@@ -55,7 +57,7 @@ A Python package (`src/yieldcurve/`) with:
 - `pca.py` — covariance PCA of monthly yield changes, sign conventions,
   comparison with level/slope/curvature
 - `portfolio.py` — zero-coupon portfolio factor durations (factor
-  DV01s), shock scenarios with linear vs exact repricing, stylised
+  DV01s), shock scenarios with linear vs exact repricing, stylized
   leveraged-portfolio case
 - `scenarios.py` — historical scenario replays with P&L decomposition
   by maturity bucket and by factor
@@ -64,6 +66,8 @@ A Python package (`src/yieldcurve/`) with:
   Expected Shortfall
 - `backtest.py` — rolling one-day VaR backtest on daily hypothetical
   P&L, Kupiec coverage tests, Basel traffic-light zones
+
+### How to run
 
 ```bash
 pip install -r requirements.txt
@@ -75,6 +79,17 @@ python -m unittest discover -s tests -v   # 35 tests
 Outputs: `results/summary.json` and `results/extended_summary.json`
 (full numerical detail), `results/extended_results.md` (tables), PNG
 figures from the first script and SVG figures from the second.
+
+## Repository structure
+
+```
+src/yieldcurve/   data, factors, regression, curve fitting, PCA,
+                  portfolio, scenarios, hedging, risk, backtesting
+scripts/          run_analysis.py, run_extended_analysis.py
+data/             cached FRED downloads (git-ignored; see Data above)
+results/          summary JSON files, extended_results.md, figures
+tests/            35 unit tests
+```
 
 ## Methodology notes
 
@@ -95,8 +110,8 @@ figures from the first script and SVG figures from the second.
   model must explain; covariance rather than correlation so volatile
   tenors carry weight.
 - **Illustrative portfolio.** Zero-coupon faces 2M/3M/4M/4M/2M at
-  3M/2Y/5Y/10Y/30Y, constant tenors, exact repricing, no ageing,
-  roll-down, funding or transaction costs. It is a stylised measuring
+  3M/2Y/5Y/10Y/30Y, constant tenors, exact repricing, no aging,
+  roll-down, funding or transaction costs. It is a stylized measuring
   instrument for curve moves, not a real book.
 - **Hedging backtest** is strictly out of sample: loadings estimated
   on trailing 60 months, hedge set at month-end, held one month,
@@ -104,7 +119,7 @@ figures from the first script and SVG figures from the second.
   only for single-factor hedges).
 - **VaR backtest** uses daily hypothetical P&L (exact repricing of the
   fixed portfolio) with one-day VaR forecast from the trailing 250
-  days; exceedance = realised loss above forecast VaR.
+  days; exceedance = realized loss above forecast VaR.
 
 ## Results
 
@@ -155,7 +170,7 @@ factor moves): 95% VaR 220,651 (2.04% of value), 99% VaR 299,409
 291,199. The worst historical month is September 2022
 (P&L −388,573), during the tightening sell-off.
 
-The Orange County-style case is a **stylised illustration with assumed
+The Orange County-style case is a **stylized illustration with assumed
 parameters** (3x leverage, asset modified duration 12), not a
 reconstruction of that portfolio: equity is wiped out by a parallel
 rise of about +278bp, before funding costs or forced selling — the
@@ -315,8 +330,8 @@ before being presented as the original project's results.
 - Three factors summarize, but do not exhaust, curve dynamics (PC4+
   still carries 1.7% of monthly-change variance, and it is where
   kink/liquidity moves like the 20Y point live).
-- The illustrative portfolio is stylised: constant tenors, no coupons,
-  ageing, roll-down, funding, liquidity or transaction costs. Hedge
+- The illustrative portfolio is stylized: constant tenors, no coupons,
+  aging, roll-down, funding, liquidity or transaction costs. Hedge
   and scenario P&Ls isolate curve moves only.
 - Historical factor volatility and the 250-day VaR window may
   understate stressed regimes; exceedances cluster (see above).
@@ -328,13 +343,13 @@ before being presented as the original project's results.
   major tightening cycle, but not 1994 or 2007–2009. PCA loadings —
   especially PC1's small front-end weight — are sample-dependent.
 
-## Future Improvements
+## Future improvements
 
 - Key-rate duration comparison alongside factor DV01s
 - Spot-curve bootstrapping before Nelson–Siegel/Svensson fitting
 - Volatility-weighted (e.g. EWMA) VaR window and Christoffersen
   independence test alongside Kupiec
-- Hedge backtest with transaction costs and ageing positions
+- Hedge backtest with transaction costs and aging positions
 
 ## References
 

@@ -222,7 +222,7 @@ class TestHedging(unittest.TestCase):
         np.testing.assert_allclose(net, np.zeros(3), atol=1e-6)
 
     def test_rolling_backtest_reduces_volatility_on_synthetic_data(self):
-        # Synthetic fallback data (labelled as such in the pipeline);
+        # Synthetic fallback data (labeled as such in the pipeline);
         # here it only checks the machinery, not any market claim.
         daily_core = synthetic_yields(seed=5)
         daily_ext = synthetic_yields(seed=5, tenors=EXTENDED_TENORS)

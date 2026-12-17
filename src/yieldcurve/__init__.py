@@ -1,4 +1,4 @@
-"""Treasury yield curve factor modelling and interest-rate risk."""
+"""Treasury yield curve factor modeling and interest-rate risk."""
 
 from .backtest import (
     daily_portfolio_pnl,

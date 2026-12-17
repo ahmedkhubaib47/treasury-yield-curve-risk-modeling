@@ -5,7 +5,7 @@ dates to a clearly specified illustrative portfolio: the same
 zero-coupon face amounts used throughout this repository
 (2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), valued at the scenario-start
 curve and repriced exactly at the scenario-end curve. The portfolio is
-stylised -- constant tenors, no coupons, no ageing or roll-down over
+stylized -- constant tenors, no coupons, no aging or roll-down over
 the window, no funding or transaction costs -- so the P&L isolates the
 curve move and nothing else. It is not any real investor's book.
 
@@ -134,9 +134,9 @@ def replay_scenario(
         "start_date": str(start_date.date()),
         "end_date": str(end_date.date()),
         "portfolio_note": (
-            "Stylised illustrative zero-coupon portfolio (faces "
+            "Stylized illustrative zero-coupon portfolio (faces "
             "2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, "
-            "exact repricing; no ageing, roll-down, funding or costs."
+            "exact repricing; no aging, roll-down, funding or costs."
         ),
         "start_curve_pct": {str(t): float(start_curve[t]) for t in tenors},
         "end_curve_pct": {str(t): float(end_curve[t]) for t in tenors},

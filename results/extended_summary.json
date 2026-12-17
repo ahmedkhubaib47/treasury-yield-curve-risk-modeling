@@ -408,7 +408,7 @@
     "core_tenor_reconstruction_rmse_bp": {
       "three_pcs": 2.9621030628570852,
       "level_slope_curvature_ols": 3.294366062127462,
-      "note": "Both scored in-sample on monthly changes at the core tenors; PCs are estimated on the extended 10-tenor panel, LSC loadings by OLS on the same core-tenor changes. In-sample fit favours whichever basis was fitted to the scored data, so treat this as descriptive."
+      "note": "Both scored in-sample on monthly changes at the core tenors; PCs are estimated on the extended 10-tenor panel, LSC loadings by OLS on the same core-tenor changes. In-sample fit favors whichever basis was fitted to the scored data, so treat this as descriptive."
     }
   },
   "historical_scenarios": [
@@ -417,7 +417,7 @@
       "window_rationale": "Start is the 2013 low in the 10Y yield (1.66%); end is the early-September local peak (2.98%) before the September FOMC meeting decided against tapering.",
       "start_date": "2013-05-01",
       "end_date": "2013-09-05",
-      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "portfolio_note": "Stylized illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no aging, roll-down, funding or costs.",
       "start_curve_pct": {
         "0.25": 0.06,
         "2.0": 0.2,
@@ -486,7 +486,7 @@
       "window_rationale": "Calendar March 2020: flight-to-quality rally plus emergency policy easing; front-end yields collapsed most.",
       "start_date": "2020-02-28",
       "end_date": "2020-03-31",
-      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "portfolio_note": "Stylized illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no aging, roll-down, funding or costs.",
       "start_curve_pct": {
         "0.25": 1.27,
         "2.0": 0.86,
@@ -555,7 +555,7 @@
       "window_rationale": "Within March 2020, the liquidity-driven sell-off leg: long yields rose sharply (10Y 0.54% to 1.18%) while bills rallied, a steepening twist rather than a parallel shift.",
       "start_date": "2020-03-09",
       "end_date": "2020-03-18",
-      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "portfolio_note": "Stylized illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no aging, roll-down, funding or costs.",
       "start_curve_pct": {
         "0.25": 0.33,
         "2.0": 0.38,
@@ -624,7 +624,7 @@
       "window_rationale": "From the last observation of 2021 to the 2022 peak in the 10Y yield (4.25% on 2022-10-24); front-end yields rose most as policy-rate expectations repriced.",
       "start_date": "2021-12-31",
       "end_date": "2022-10-24",
-      "portfolio_note": "Stylised illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no ageing, roll-down, funding or costs.",
+      "portfolio_note": "Stylized illustrative zero-coupon portfolio (faces 2M/3M/4M/4M/2M at 3M/2Y/5Y/10Y/30Y), constant tenors, exact repricing; no aging, roll-down, funding or costs.",
       "start_curve_pct": {
         "0.25": 0.06,
         "2.0": 0.73,

@@ -3,7 +3,7 @@
 Pipeline
 --------
 1. Load the core (5-tenor) and extended (10-tenor) FRED panels
-   (cached under ``data/``; labelled synthetic fallback if the
+   (cached under ``data/``; labeled synthetic fallback if the
    download fails -- provenance is recorded in the output either way).
 2. Fit Nelson-Siegel and Svensson curves to every month-end curve on
    the extended panel; compare fit quality and parameter stability.
@@ -65,7 +65,7 @@ RESULTS_DIR = os.path.join(ROOT, "results")
 CORE_CACHE = os.path.join(ROOT, "data", "fred_treasury_yields.csv")
 EXTENDED_CACHE = os.path.join(ROOT, "data", "fred_treasury_yields_extended.csv")
 
-# Illustrative portfolio used across the repository (stylised).
+# Illustrative portfolio used across the repository (stylized).
 PORTFOLIO_FACE = {0.25: 2_000_000, 2.0: 3_000_000, 5.0: 4_000_000,
                   10.0: 4_000_000, 30.0: 2_000_000}
 
@@ -310,7 +310,7 @@ def write_results_markdown(summary: dict, path: str) -> None:
         )
     lines += [
         "",
-        "## Historical scenario replays (stylised portfolio)",
+        "## Historical scenario replays (stylized portfolio)",
         "",
         "| Scenario | Window | Total P&L | % of start value | "
         "Linear factor P&L | Residual |",
@@ -332,9 +332,16 @@ def write_results_markdown(summary: dict, path: str) -> None:
         "Variance reduction |",
         "|---|---:|---:|---:|---:|",
     ]
+    strategy_labels = {
+        "unhedged": "Unhedged",
+        "level_only": "Level only",
+        "level_slope_curvature": "Level + slope + curvature",
+        "pc1_only": "PC1 only",
+        "pc1_pc2_pc3": "PC1 + PC2 + PC3",
+    }
     for name, entry in summary["hedging"]["strategies"].items():
         lines.append(
-            f"| {name} | {entry['monthly_pnl_std']:,.0f} | "
+            f"| {strategy_labels.get(name, name)} | {entry['monthly_pnl_std']:,.0f} | "
             f"{entry['mean_abs_monthly_pnl']:,.0f} | "
             f"{entry['worst_month_pnl']:,.0f} | "
             f"{entry['variance_reduction_vs_unhedged_pct']:.2f}% |"
@@ -347,9 +354,15 @@ def write_results_markdown(summary: dict, path: str) -> None:
         "Kupiec p-value |",
         "|---|---:|---:|---:|---:|---:|",
     ]
+    method_labels = {
+        "historical_95pct": "Historical simulation 95%",
+        "gaussian_95pct": "Gaussian 95%",
+        "historical_99pct": "Historical simulation 99%",
+        "gaussian_99pct": "Gaussian 99%",
+    }
     for name, entry in summary["var_backtest"]["results"].items():
         lines.append(
-            f"| {name} | {entry['forecasts']} | {entry['exceedances']} | "
+            f"| {method_labels.get(name, name)} | {entry['forecasts']} | {entry['exceedances']} | "
             f"{entry['expected_exceedances']:.1f} | "
             f"{100 * entry['exceedance_rate']:.2f}% | "
             f"{entry['kupiec_p_value']:.3f} |"
@@ -416,7 +429,7 @@ def main() -> None:
             "core_panel": core_provenance,
             "extended_panel": ext_provenance,
             "note": (
-                "Month-end panels are labelled with calendar month-end "
+                "Month-end panels are labeled with calendar month-end "
                 "dates; the final month uses the last available daily "
                 "observation. If either source says SYNTHETIC, all "
                 "numbers are from simulated fallback data."

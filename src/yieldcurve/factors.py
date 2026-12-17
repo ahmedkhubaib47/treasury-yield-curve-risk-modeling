@@ -1,7 +1,7 @@
 """Level / slope / curvature factor construction.
 
 Following the Litterman-Scheinkman tradition, curve movements are
-summarised by three interpretable factors built from observed yields
+summarized by three interpretable factors built from observed yields
 (tenors 3M, 2Y, 5Y, 10Y, 30Y):
 
 * **Level**     -- mean yield across the curve. A parallel shift moves

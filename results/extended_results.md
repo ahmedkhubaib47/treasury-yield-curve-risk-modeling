@@ -33,7 +33,7 @@ RMSE by tenor (bp):
 | PC3 | 5.5% | 98.3% | 15.7 |
 | PC4 | 1.0% | 99.3% | 6.7 |
 
-## Historical scenario replays (stylised portfolio)
+## Historical scenario replays (stylized portfolio)
 
 | Scenario | Window | Total P&L | % of start value | Linear factor P&L | Residual |
 |---|---|---:|---:|---:|---:|
@@ -46,17 +46,17 @@ RMSE by tenor (bp):
 
 | Strategy | P&L std | Mean abs P&L | Worst month | Variance reduction |
 |---|---:|---:|---:|---:|
-| unhedged | 167,688 | 128,891 | -458,528 | 0.00% |
-| level_only | 20,049 | 14,125 | -56,002 | 98.57% |
-| level_slope_curvature | 7,238 | 5,592 | -16,574 | 99.81% |
-| pc1_only | 15,356 | 11,795 | -52,019 | 99.16% |
-| pc1_pc2_pc3 | 5,883 | 4,396 | -19,184 | 99.88% |
+| Unhedged | 167,688 | 128,891 | -458,528 | 0.00% |
+| Level only | 20,049 | 14,125 | -56,002 | 98.57% |
+| Level + slope + curvature | 7,238 | 5,592 | -16,574 | 99.81% |
+| PC1 only | 15,356 | 11,795 | -52,019 | 99.16% |
+| PC1 + PC2 + PC3 | 5,883 | 4,396 | -19,184 | 99.88% |
 
 ## Rolling one-day VaR backtest (daily)
 
 | Method | Forecasts | Exceedances | Expected | Rate | Kupiec p-value |
 |---|---:|---:|---:|---:|---:|
-| historical_95pct | 3988 | 219 | 199.4 | 5.49% | 0.161 |
-| gaussian_95pct | 3988 | 188 | 199.4 | 4.71% | 0.403 |
-| historical_99pct | 3988 | 48 | 39.9 | 1.20% | 0.210 |
-| gaussian_99pct | 3988 | 57 | 39.9 | 1.43% | 0.010 |
+| Historical simulation 95% | 3988 | 219 | 199.4 | 5.49% | 0.161 |
+| Gaussian 95% | 3988 | 188 | 199.4 | 4.71% | 0.403 |
+| Historical simulation 99% | 3988 | 48 | 39.9 | 1.20% | 0.210 |
+| Gaussian 99% | 3988 | 57 | 39.9 | 1.43% | 0.010 |

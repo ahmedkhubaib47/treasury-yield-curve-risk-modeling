@@ -13,10 +13,10 @@ Design (rolling, strictly out of sample):
   3M/2Y/5Y/10Y/30Y) is valued at curve ``t`` and its factor exposures
   (DV01-weighted loadings) computed.
 * Hedge positions are zero-coupon instruments at 2Y/10Y/30Y (10Y only
-  for the single-factor hedges), sized to neutralise the targeted
+  for the single-factor hedges), sized to neutralize the targeted
   exposures exactly under the estimated loadings.
 * Portfolio plus hedge are held for one month and repriced exactly at
-  curve ``t+1``. Tenors are held constant (no ageing/roll-down) and no
+  curve ``t+1``. Tenors are held constant (no aging/roll-down) and no
   transaction costs or funding are charged, so all strategies are
   compared on curve-move P&L alone; hedge turnover is reported as a
   cost proxy.
@@ -55,7 +55,7 @@ def hedge_face_amounts(
     hedge_yields_pct,
     hedge_loadings: np.ndarray,
 ) -> np.ndarray:
-    """Hedge face amounts (currency units) neutralising factor exposures.
+    """Hedge face amounts (currency units) neutralizing factor exposures.
 
     ``portfolio_loadings`` is (portfolio tenors x factors) and
     ``hedge_loadings`` is (hedge instruments x factors); the number of

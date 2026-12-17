@@ -3,13 +3,13 @@
 Pipeline
 --------
 1. Download daily constant-maturity Treasury yields from FRED (cached
-   under ``data/``; synthetic fallback with explicit labelling if the
+   under ``data/``; synthetic fallback with explicit labeling if the
    download fails).
 2. Resample to month-end and construct level/slope/curvature factors.
 3. Regress monthly tenor yield changes on factor changes (OLS).
 4. Build an example zero-coupon portfolio; compute factor durations
    (factor DV01s) and shock-scenario P&L.
-5. Stylised leveraged-portfolio (Orange County-style) case study.
+5. Stylized leveraged-portfolio (Orange County-style) case study.
 6. Monthly historical and parametric VaR / Expected Shortfall.
 7. Robustness: subsample stability of the 10Y factor regression.
 
@@ -160,7 +160,7 @@ def plot_leveraged_case(case: dict, path: str) -> None:
     ax.set_xlabel("Parallel rise in yields (bp)")
     ax.set_ylabel("Remaining equity (per 100 initial)")
     ax.set_title(
-        "Stylised leveraged long-duration portfolio\n"
+        "Stylized leveraged long-duration portfolio\n"
         f"({case['leverage_assets_to_equity']:.0f}x leverage, "
         f"asset duration {case['asset_modified_duration']:.0f})"
     )

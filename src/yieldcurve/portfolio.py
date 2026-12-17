@@ -1,4 +1,4 @@
-"""Portfolio factor sensitivity, shock scenarios and a stylised
+"""Portfolio factor sensitivity, shock scenarios and a stylized
 leveraged-portfolio case study.
 
 The example portfolio holds zero-coupon positions at the five curve
@@ -108,7 +108,7 @@ def leveraged_portfolio_case(
     asset_modified_duration: float = 12.0,
     shocks_bp=range(0, 351, 25),
 ) -> dict:
-    """Stylised leveraged long-duration portfolio under rising rates.
+    """Stylized leveraged long-duration portfolio under rising rates.
 
     This is an illustrative calculation in the spirit of the 1994 Orange
     County pool failure -- a leveraged holder of long-duration structured
@@ -135,7 +135,7 @@ def leveraged_portfolio_case(
     wipeout_bp = equity / (assets * asset_modified_duration) * 1e4
     return {
         "description": (
-            "Stylised illustration only; parameters assumed, not historical "
+            "Stylized illustration only; parameters assumed, not historical "
             "Orange County portfolio data."
         ),
         "equity": equity,

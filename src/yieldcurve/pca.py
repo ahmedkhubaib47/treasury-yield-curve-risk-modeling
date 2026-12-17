@@ -152,7 +152,7 @@ def compare_with_lsc(pca_result: dict, factor_changes_bp: pd.DataFrame,
                 "Both scored in-sample on monthly changes at the core "
                 "tenors; PCs are estimated on the extended 10-tenor "
                 "panel, LSC loadings by OLS on the same core-tenor "
-                "changes. In-sample fit favours whichever basis was "
+                "changes. In-sample fit favors whichever basis was "
                 "fitted to the scored data, so treat this as descriptive."
             ),
         },
